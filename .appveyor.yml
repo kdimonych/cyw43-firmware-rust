@@ -1,7 +1,6 @@
 # Since we use custom test script, disable the default build action
 build: false
 
-
 # The Rust target platforms
 platform:
   - x86_64-pc-windows-msvc
@@ -11,25 +10,25 @@ platform:
   - x86_64-unknown-linux-gnu
   - x86_64-apple-darwin
 
-
 # The Rust feature matrix
 configuration:
   - --features=
   - --features=wifi
   - --features=bluetooth
+  - --features=nvram
   - --features=wifi,bluetooth
-
+  - --features=wifi,nvram
+  - --features=bluetooth,nvram
+  - --features=wifi,bluetooth,nvram
 
 # General environment vars
 environment:
   # Promote warnings to errors
   RUSTFLAGS: -D warnings
 
-
 # Fail fast if one job in the matrix fails
 matrix:
   fast_finish: true
-
 
 for:
   # Windows specific build settings
@@ -49,7 +48,7 @@ for:
     test_script:
       - cargo test --verbose --no-default-features %CONFIGURATION%
       - cargo test --verbose --release --no-default-features %CONFIGURATION%
-  
+
   # Linux specific build settings
   - matrix:
       only:
@@ -64,7 +63,7 @@ for:
     test_script:
       - cargo test --verbose --no-default-features $CONFIGURATION
       - cargo test --verbose --release --no-default-features $CONFIGURATION
-  
+
   # macOS specific build settings
   - matrix:
       only:
