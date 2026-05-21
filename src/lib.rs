@@ -7,7 +7,7 @@
 /// Please note the licensing information from the [README.md](../README.md#license), as well as the licensing
 /// information from <https://github.com/georgerobotics/cyw43-driver/tree/main/firmware>.
 #[cfg(feature = "wifi")]
-pub const CYW43_43439A0: &[u8; 231077] = include_bytes!("../dist/cyw43-firmware/43439A0.bin");
+pub const CYW43_43439A0: &cyw43::Aligned<cyw43::A4, [u8]> = cyw43::aligned_bytes!("../dist/cyw43-firmware/43439A0.bin");
 
 /// CYW43xx SoC WiFi firmware country location matrix blob
 ///
@@ -15,7 +15,8 @@ pub const CYW43_43439A0: &[u8; 231077] = include_bytes!("../dist/cyw43-firmware/
 /// Please note the licensing information from the [README.md](../README.md#license), as well as the licensing
 /// information from <https://github.com/georgerobotics/cyw43-driver/tree/main/firmware>.
 #[cfg(feature = "wifi")]
-pub const CYW43_43439A0_CLM: &[u8; 984] = include_bytes!("../dist/cyw43-firmware/43439A0_clm.bin");
+pub const CYW43_43439A0_CLM: &cyw43::Aligned<cyw43::A4, [u8]> =
+    cyw43::aligned_bytes!("../dist/cyw43-firmware/43439A0_clm.bin");
 
 /// CYW43xx SoC bluetooth firmware blob
 ///
@@ -23,8 +24,8 @@ pub const CYW43_43439A0_CLM: &[u8; 984] = include_bytes!("../dist/cyw43-firmware
 /// Please note the licensing information from the [README.md](../README.md#license), as well as the licensing
 /// information from <https://github.com/georgerobotics/cyw43-driver/tree/main/firmware>.
 #[cfg(feature = "bluetooth")]
-pub const CYW43_43439A0_BTFW: &[u8; 6164] = include_bytes!("../dist/cyw43-firmware/43439A0_btfw.bin");
-
+pub const CYW43_43439A0_BTFW: &cyw43::Aligned<cyw43::A4, [u8]> =
+    cyw43::aligned_bytes!("../dist/cyw43-firmware/43439A0_btfw.bin");
 
 /// NVRAM SoC non-volatile configuration data for the Wi‑Fi chip. In this repo, it’s not general MCU RAM — it’s
 /// a small blob of board-specific settings that gets provided to the CYW43439 firmware during startup.
@@ -35,4 +36,5 @@ pub const CYW43_43439A0_BTFW: &[u8; 6164] = include_bytes!("../dist/cyw43-firmwa
 /// Please note the licensing information from the [README.md](../README.md#license), as well as the licensing
 /// information from <https://github.com/georgerobotics/cyw43-driver/tree/main/firmware>.
 #[cfg(feature = "nvram")]
-pub const NVRAM_RP2040: &[u8; 742] = include_bytes!("../dist/cyw43-firmware/nvram_rp2040.bin");
+pub const NVRAM_RP2040: &cyw43::Aligned<cyw43::A4, [u8]> =
+    cyw43::aligned_bytes!("../dist/cyw43-firmware/nvram_rp2040.bin");

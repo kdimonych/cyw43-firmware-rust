@@ -1,8 +1,10 @@
 [package]
 name = "cyw43-firmware"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
-authors = ["KizzyCode Software Labs./Keziah Biermann <development@kizzycode.de>"]
+authors = [
+  "KizzyCode Software Labs./Keziah Biermann <development@kizzycode.de>",
+]
 keywords = []
 categories = []
 description = "CYW43xx WiFi and Bluetooth Firmware Blobs"
@@ -24,6 +26,7 @@ nvram = []
 
 
 [dependencies]
+cyw43 = "0.7"
 
 [dev-dependencies]
 
