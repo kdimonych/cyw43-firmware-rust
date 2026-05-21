@@ -1,6 +1,6 @@
 [package]
 name = "cyw43-firmware"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 authors = ["KizzyCode Software Labs./Keziah Biermann <development@kizzycode.de>"]
 keywords = []
@@ -20,6 +20,7 @@ appveyor = { repository = "KizzyCode/cyw43-firmware-rust" }
 default = []
 wifi = []
 bluetooth = []
+nvram = []
 
 
 [dependencies]
